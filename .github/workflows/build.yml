@@ -1,0 +1,49 @@
+name: Build Contracts
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_VERSION: 1.74.0
+
+jobs:
+  build-release:
+    name: Build Release Artifacts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Install Rust
+        uses: actions-rs/toolchain@v1
+        with:
+          profile: minimal
+          toolchain: ${{ env.RUST_VERSION }}
+          target: wasm32-unknown-unknown
+          
+      - name: Install Stellar CLI
+        run: cargo install --locked stellar-cli
+        
+      - name: Build contracts
+        run: cargo build --target wasm32-unknown-unknown --release
+        
+      - name: Optimize WASM
+        run: |
+          stellar contract optimize \
+            --wasm target/wasm32-unknown-unknown/release/*.wasm
+            
+      - name: Generate checksums
+        run: |
+          cd target/wasm32-unknown-unknown/release
+          sha256sum *.wasm > checksums.txt
+          
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: contract-artifacts
+          path: |
+            target/wasm32-unknown-unknown/release/*.wasm
+            target/wasm32-unknown-unknown/release/checksums.txt

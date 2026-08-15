@@ -1,0 +1,49 @@
+# Rust / Cargo
+/target
+**/*.rs.bk
+*.pdb
+Cargo.lock
+
+# Soroban / WASM
+*.wasm
+*.optimized.wasm
+
+# Build artifacts
+/build/*.wasm
+/deployments/**/contract-*.wasm
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+.env.*.local
+secret.key
+private_key.txt
+wallet.json
+*.pem
+
+# Test artifacts
+/tests/artifacts/
+/tests/tmp/
+
+# Contract addresses (DO NOT COMMIT)
+**/addresses.json
+**/deployed-contracts.json
+
+# Security sensitive
+seed.txt
+mnemonic.txt
+credentials.json

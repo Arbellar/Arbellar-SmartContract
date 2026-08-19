@@ -16,6 +16,7 @@ repository = "https://github.com/arbellar/Arbellar-SmartContract"
 [workspace.dependencies]
 soroban-sdk = "22.0.0"
 soroban-token-sdk = "22.0.0"
+arbellar-types = { path = "packages/types" }
 
 [profile.release]
 opt-level = "z"
